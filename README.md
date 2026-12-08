@@ -86,6 +86,8 @@ videos under `videos/`. The HTML report is written to `playwright-report/`.
 - [Final test summary](docs/week%203%20-%20final%20test%20summary.md)
 - [Failure RCA records](docs/week%203%20-%20failure%20RCA.md)
 - [10-minute live demonstration](docs/week%203%20-%20live%20demonstration.md)
+- [Feature/risk traceability](docs/week%203%20-%20feature%20risk%20traceability.md)
+- [Learning reflection](docs/week%203%20-%20learning%20reflection.md)
 - [Successful GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
 
 Week 3 assignment status: complete. The CI workflow passed the TypeScript

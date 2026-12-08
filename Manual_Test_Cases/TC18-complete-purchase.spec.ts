@@ -5,8 +5,17 @@ import { createTestUser, registerUser } from './helpers';
 test('TC18 - Complete synthetic purchase and verify order confirmation', async ({ page }) => {
   const user = createTestUser('TC18');
   await registerUser(page, user);
+
+  // Business journey: search for a product, inspect its details, then purchase it.
   await page.goto('/products', { waitUntil: 'domcontentloaded' });
-  await page.locator('.single-products').filter({ hasText: 'Blue Top' }).first().getByText('Add to cart', { exact: true }).first().click();
+  await page.getByPlaceholder('Search Product').fill('Blue Top');
+  await page.locator('#submit_search').click();
+  await expect(page.getByText('Searched Products')).toBeVisible();
+  await page.getByRole('link', { name: /View Product/i }).first().click();
+  await expect(page).toHaveURL(/product_details\/1/);
+  await expect(page.getByText('Blue Top', { exact: true }).last()).toBeVisible();
+  await expect(page.getByText('Rs. 500', { exact: true }).last()).toBeVisible();
+  await page.getByRole('button', { name: /Add to cart/i }).click();
   const continueShopping = page.getByRole('button', { name: /Continue Shopping/i });
   if (await continueShopping.isVisible()) await continueShopping.click();
   await page.getByRole('link', { name: /Cart/i }).click();

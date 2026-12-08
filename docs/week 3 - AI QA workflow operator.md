@@ -13,6 +13,9 @@ operator tasks.
 - [x] Investigate 2 injected failures (locator + assertion).
 - [x] Create 2 RCA records.
 - [x] Compare AI suggestions to evidence and present results.
+- [x] Complete the search-to-purchase business journey.
+- [x] Add feature, risk, and test traceability.
+- [x] Record a learning reflection.
 - [x] Add final test summary and reproducible commands.
 - [x] Prepare 10-min live demonstration.
 - [x] Record CI run link — [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678).
@@ -146,6 +149,21 @@ Created [week 3 - live demonstration.md](week%203%20-%20live%20demonstration.md)
 with a timed sequence, presenter commands, and evidence to show. A CI run URL
 was recorded in the final test summary after the successful remote workflow run.
 
+### 11. Missing evidence completed
+
+The evidence review identified three documentation gaps and one journey gap.
+They are now addressed by:
+
+- [feature risk traceability](week%203%20-%20feature%20risk%20traceability.md),
+- [learning reflection](week%203%20-%20learning%20reflection.md),
+- structured metadata and an additional decision in the [AI usage log](week%203%20-%20AI%20usage%20log.md), and
+- the updated `TC18` search → details → cart → checkout flow.
+
+The injected-failure scripts remain isolated in `Failure_Scenarios/`; this is the
+dedicated Exercise D evidence area and is documented in the RCA records. The
+implementation is preserved on the dedicated branch
+`exercise-d-injected-failures` before being merged into the submission branch.
+
 ## Files created or changed
 
 | File | Purpose | Status |
@@ -161,6 +179,8 @@ was recorded in the final test summary after the successful remote workflow run.
 | `docs/week 3 - AI usage log.md` | AI suggestion-to-evidence comparison | Created |
 | `docs/week 3 - final test summary.md` | Assignment status and validation summary | Created |
 | `docs/week 3 - live demonstration.md` | 10-minute presentation checklist | Created |
+| `docs/week 3 - feature risk traceability.md` | Risk-ranked feature-to-test traceability | Created |
+| `docs/week 3 - learning reflection.md` | Learning and evidence-review reflection | Created |
 
 ## Completion status
 

@@ -8,6 +8,10 @@
 | Investigate 2 injected failures (locator + assertion) | Complete | `docs/week 3 - failure RCA.md` |
 | Optionally validate a products/brands API | Complete | `API_Test_Cases/api-products-brands.spec.ts` |
 | Compare AI suggestions to evidence and present results | Complete | `docs/week 3 - AI usage log.md` |
+| Feature, risk, and test traceability | Complete | `docs/week 3 - feature risk traceability.md` |
+| Complete search-to-purchase journey | Complete | `Manual_Test_Cases/TC18-complete-purchase.spec.ts` |
+| Learning reflection | Complete | `docs/week 3 - learning reflection.md` |
+| Exercise D dedicated branch | Complete | `exercise-d-injected-failures` contains the injected-failure evidence before merge. |
 | CI run link | Complete | [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) — successful in 1m 22s. |
 
 ## Local validation results
@@ -33,6 +37,8 @@ remains documented as a regression signal.
 - Checkpoint screenshots: `screenshots/`
 - Test videos: `videos/`
 - AI comparison: `docs/week 3 - AI usage log.md`
+- Feature/risk traceability: `docs/week 3 - feature risk traceability.md`
+- Learning reflection: `docs/week 3 - learning reflection.md`
 - RCA records: `docs/week 3 - failure RCA.md`
 - CI run: [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
 
