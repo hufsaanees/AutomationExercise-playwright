@@ -1,0 +1,19 @@
+{
+  "name": "automationexercise-playwright",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test API_Test_Cases/api-products-brands.spec.ts",
+    "test:failures": "playwright test Failure_Scenarios",
+    "test:headed": "playwright test --headed",
+    "test:week2": "playwright test Manual_Test_Cases/TC01-register-new-user.spec.ts Manual_Test_Cases/TC04-login-valid-credentials.spec.ts Manual_Test_Cases/TC08-search-existing-product.spec.ts Manual_Test_Cases/TC11-verify-product-details.spec.ts Manual_Test_Cases/TC13-add-two-products.spec.ts Manual_Test_Cases/TC16-checkout-address-summary.spec.ts",
+    "test:headed:register": "playwright test tests/test-case-1-register-user.spec.ts --headed",
+    "test:debug": "playwright test --debug",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "typescript": "latest"
+  }
+}

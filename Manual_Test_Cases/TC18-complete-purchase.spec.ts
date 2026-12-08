@@ -1,0 +1,23 @@
+import { expect, test } from './fixtures';
+
+import { createTestUser, registerUser } from './helpers';
+
+test('TC18 - Complete synthetic purchase and verify order confirmation', async ({ page }) => {
+  const user = createTestUser('TC18');
+  await registerUser(page, user);
+  await page.goto('/products', { waitUntil: 'domcontentloaded' });
+  await page.locator('.single-products').filter({ hasText: 'Blue Top' }).first().getByText('Add to cart', { exact: true }).first().click();
+  const continueShopping = page.getByRole('button', { name: /Continue Shopping/i });
+  if (await continueShopping.isVisible()) await continueShopping.click();
+  await page.getByRole('link', { name: /Cart/i }).click();
+  await page.getByText('Proceed To Checkout').click();
+  await page.locator('textarea[name="message"]').fill('TC18 synthetic order');
+  await page.getByText('Place Order').click();
+  await page.locator('[data-qa="name-on-card"]').fill('TC18 Synthetic Buyer');
+  await page.locator('[data-qa="card-number"]').fill('4111111111111111');
+  await page.locator('[data-qa="cvc"]').fill('123');
+  await page.locator('[data-qa="expiry-month"]').fill('12');
+  await page.locator('[data-qa="expiry-year"]').fill('2030');
+  await page.locator('[data-qa="pay-button"]').click();
+  await expect(page.getByText(/ORDER PLACED!/i)).toBeVisible();
+});
