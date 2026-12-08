@@ -8,7 +8,7 @@
 | Investigate 2 injected failures (locator + assertion) | Complete | `docs/week 3 - failure RCA.md` |
 | Optionally validate a products/brands API | Complete | `API_Test_Cases/api-products-brands.spec.ts` |
 | Compare AI suggestions to evidence and present results | Complete | `docs/week 3 - AI usage log.md` |
-| CI run link | Pending remote execution | Run the workflow from GitHub and add its URL here. |
+| CI run link | Complete | [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) — successful in 1m 22s. |
 
 ## Local validation results
 

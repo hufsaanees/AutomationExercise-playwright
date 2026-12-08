@@ -15,7 +15,7 @@ operator tasks.
 - [x] Compare AI suggestions to evidence and present results.
 - [x] Add final test summary and reproducible commands.
 - [x] Prepare 10-min live demonstration.
-- [ ] Record CI run link (pending remote GitHub Actions execution).
+- [x] Record CI run link — [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678).
 
 ## Activity log
 
@@ -144,7 +144,7 @@ submission evidence locations.
 
 Created [week 3 - live demonstration.md](week%203%20-%20live%20demonstration.md)
 with a timed sequence, presenter commands, and evidence to show. A CI run URL
-must be added after the workflow is executed remotely.
+was recorded in the final test summary after the successful remote workflow run.
 
 ## Files created or changed
 
