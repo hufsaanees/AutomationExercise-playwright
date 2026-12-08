@@ -162,7 +162,11 @@ was recorded in the final test summary after the successful remote workflow run.
 | `docs/week 3 - final test summary.md` | Assignment status and validation summary | Created |
 | `docs/week 3 - live demonstration.md` | 10-minute presentation checklist | Created |
 
-## Remaining activity
+## Completion status
 
-The remaining tasks will be added to this log after approval and completion.
+All Week 3 assignment items are complete. The successful remote CI run is
+recorded in the [final test summary](week%203%20-%20final%20test%20summary.md)
+and the [10-min live demonstration](week%203%20-%20live%20demonstration.md).
+The GitHub Actions page reports one non-blocking Node.js runtime warning; no
+test failure resulted from it.
 
