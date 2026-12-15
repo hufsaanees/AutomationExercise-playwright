@@ -5,7 +5,15 @@ screenshots/
 videos/
 *.webm
 *.png
+!docs/Exploratory finding images/
+!docs/Exploratory finding images/*.png
 *.zip
 .env
 .env.*
 !.env.example
+
+
+!screenshots/
+!screenshots/Exercise-C-journey-*.png
+!videos/
+!videos/Exercise-C-Playwright-journey.webm

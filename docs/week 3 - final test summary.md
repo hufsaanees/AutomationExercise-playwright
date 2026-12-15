@@ -1,50 +1,95 @@
-# Week 3: final test summary
+# Week 3 & Exercise E: Final Test Summary and Management Report
 
-## Assignment status
+## 1. Scope and Latest Test Inventory
 
-| Assignment item | Result | Evidence |
+All Week 3 and Exercise E artifacts are aligned to the current ordered `M01–M21`
+Playwright suite, the standalone Exercise C journey, and the API validation
+suite:
+
+| Area | Latest test scripts | Coverage status |
 |---|---|---|
-| Create GitHub Actions pipeline | Complete | `.github/workflows/playwright.yml` |
-| Investigate 2 injected failures (locator + assertion) | Complete | `docs/week 3 - failure RCA.md` |
-| Optionally validate a products/brands API | Complete | `API_Test_Cases/api-products-brands.spec.ts` |
-| Compare AI suggestions to evidence and present results | Complete | `docs/week 3 - AI usage log.md` |
-| Feature, risk, and test traceability | Complete | `docs/week 3 - feature risk traceability.md` |
-| Complete search-to-purchase journey | Complete | `Manual_Test_Cases/TC18-complete-purchase.spec.ts` |
-| Learning reflection | Complete | `docs/week 3 - learning reflection.md` |
-| Exercise D dedicated branch | Complete | `exercise-d-injected-failures` contains the injected-failure evidence before merge. |
-| CI run link | Complete | [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) — successful in 1m 22s. |
+| Registration & account validation | `tests/ui/M01-new-account-registration.spec.ts`, `M02-existing-email-registration.spec.ts`, `M19-required-registration-fields.spec.ts` | Automated |
+| Authentication (login / logout) | `tests/ui/M03-valid-login-identity.spec.ts`, `M04-invalid-login-session-state.spec.ts`, `M05-logout-signed-out-state.spec.ts` | Automated |
+| Product listing, search & details | `tests/ui/M06-product-listing.spec.ts`, `M07-existing-product-search.spec.ts`, `M08-unmatched-product-search.spec.ts`, `M09-product-detail-information.spec.ts`, `M20-search-enter-key.spec.ts` | Automated (`M20` marked `test.fail()` for known defect) |
+| Cart behavior & totals | `tests/ui/M10-increase-product-quantity.spec.ts`, `tests/ui/M11-add-two-products.spec.ts`, `M12-remove-product-from-cart.spec.ts`, `M13-cart-state-across-login.spec.ts`, `M17-cart-quantity-total-calculations.spec.ts` | Automated |
+| Checkout & end-to-end purchase | `tests/ui/M14-checkout-address-order-summary.spec.ts`, `M15-synthetic-account-purchase.spec.ts`, `M21-empty-cart-checkout.spec.ts`, `tests/ui/Exercise C - Playwright journey.spec.ts` | Automated (synthetic user & fictitious payment) |
+| Contact form feedback | `tests/ui/M16-contact-form-feedback.spec.ts` | Automated |
+| Optional API validation | `tests/api/M18-products-list-api.spec.ts` (`GET /api/productsList`, `GET /api/brandsList`) | Automated |
+| Controlled RCA scenarios | `tests/ui/rca-injected-product-search-cart-locator-failure.spec.ts`, `tests/ui/rca-injected-cart-quantity-assertion-failure.spec.ts` | Automated with `test.fail()` |
 
-## Local validation results
+## 2. CI Configuration (Exercise E)
 
-| Command | Result | Notes |
-|---|---|---|
-| `npm.cmd run build` | Passed | TypeScript completed with no errors. |
-| `npm.cmd run test:api` | Passed | 2 API tests passed. |
-| `npm.cmd run test:failures` | Passed | 2 intentionally failing scenarios were reported as expected failures. |
-| `npm.cmd run test:week2` | Passed in CI | Six required Week 2 flows completed successfully in GitHub Actions run #1. |
+[`.github/workflows/playwright.yml`](../.github/workflows/playwright.yml) is
+configured to:
 
-## Scope and risk statement
+- Trigger on `push` (`main`, `master`), `pull_request` (`main`, `master`), and
+  `workflow_dispatch`.
+- Run `npm run build` (`tsc --noEmit`) and `npm run test:ci` on `ubuntu-latest`
+  with Node.js 22 and Chromium.
+- Execute a single combined Playwright invocation (`npm run test:ci`) covering
+  registration (`M01`), login (`M03`), search (`M07`), product details (`M09`),
+  cart (`M11`), checkout (`M14`), full end-to-end purchase + cleanup
+  (`Exercise C`), and optional products/brands API checks (`M18` + `brandsList`)
+  so one unified HTML report is produced in `playwright-report/`.
+- Upload `playwright-report/` on every run (`if: always()`) and upload failure
+  traces/screenshots from `test-results/` on failure (`if: failure()`).
 
-The normal CI workflow runs the TypeScript check and the Week 2 smoke suite.
-The injected failure scenarios are intentionally excluded from that command
-and are run separately for RCA demonstration. The known TC10 Enter-key finding
-remains documented as a regression signal.
+> **CI run status:** [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
+> completed in 1m 22s on the earlier pre-refactor `test:week2` suite. Trigger a
+> new run via push to `main`/`master` or `workflow_dispatch` to record a fresh
+> CI run link for the updated `test:ci` workflow.
 
-## Submission evidence
+## 3. Observed Local Verification Results (2026-12-15)
 
-- HTML report: `playwright-report/`
-- Failure artifacts: `test-results/`
-- Checkpoint screenshots: `screenshots/`
-- Test videos: `videos/`
-- AI comparison: `docs/week 3 - AI usage log.md`
-- Feature/risk traceability: `docs/week 3 - feature risk traceability.md`
-- Learning reflection: `docs/week 3 - learning reflection.md`
-- RCA records: `docs/week 3 - failure RCA.md`
-- CI run: [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
+| Command | Scope | Result | Observed details |
+|---|---|---|---|
+| `npm.cmd run build` | TypeScript compilation (`tsc --noEmit`) | Passed | 0 errors. |
+| `npm.cmd run test:api` | `tests/api/M18-products-list-api.spec.ts` | Passed (`2 passed`, `3.7s`) | `GET /api/productsList` and `GET /api/brandsList` returned HTTP 200 and expected schema. |
+| `npm.cmd run test:failures` | `tests/ui/rca-injected-*.spec.ts` | Passed (`2 passed`, `17.4s`) | Both injected failures failed as expected under `test.fail()`. |
+| `npm.cmd run test:ci` | `M01`, `M03`, `M07`, `M09`, `M11`, `M14`, `Exercise C`, `M18` API | Passed (`7 passed`, `2 flaky`, `1.4m`) | All 9 tests passed. Initial attempt of `Exercise C` (empty title on `/`) and `M09` (`This website is under heavy load (queue full)`) failed transiently and passed on retry #1. |
+| `npm.cmd test` | Full catalog (`25 tests` across `tests/ui/` & `tests/api/`) | `24 passed`, `1 failed` (`3.5m`) | `M01–M09`, `M11–M21`, `Exercise C`, `M18` API, and both `rca-*` expected failures passed; `M10` hit transient `R6` queue-full / blank response. |
+| `npx.cmd playwright test tests/ui/M10-increase-product-quantity.spec.ts` | Focused re-run of `M10` | Passed (`1 passed`, `4.4s`) | Confirmed `M10` works cleanly outside site load spike. |
 
-## Final status
+## 4. Failure Classification
 
-All Week 3 assignment items are complete. The only noted follow-up is the
-non-blocking GitHub warning that action wrappers targeting Node.js 20 are being
-forced to run on Node.js 24 by the hosted runner.
+| Item | Classification | App defect? | Evidence & disposition |
+|---|---|---|---|
+| `M20` — Search using Enter key | Known functional defect (regression signal) | Yes | Retained with `test.fail(true, ...)` in `tests/ui/M20-search-enter-key.spec.ts` and documented in Exercise B. |
+| `RCA-01` — `#submit_search_broken` click timeout | Intentionally injected test locator failure | No | Isolated in `tests/ui/rca-injected-product-search-cart-locator-failure.spec.ts` with `test.fail()`; documented in [failure RCA](<./week 3 - failure RCA.md>). |
+| `RCA-02` — Cart quantity `.toHaveText('999')` | Intentionally injected test assertion failure | No | Isolated in `tests/ui/rca-injected-cart-quantity-assertion-failure.spec.ts` with `test.fail()`; documented in [failure RCA](<./week 3 - failure RCA.md>). |
+| `M09` & `Exercise C` retry #1 | Transient external environment load (`R6`) | No | `automationexercise.com` returned a queue-full / blank page on initial request and succeeded on retry #1. |
+| `F01–F15` (except `F02`/`M20`) | Manual exploratory observations / hypotheses | Unconfirmed | Recorded in [Exercise B](<./Exercise B — Manual exploratory testing.md>); `F01`, `F03`, `F11` need requirement confirmation, `F13` needs reproduction. |
 
+## 5. Known Limitations
+
+- **Public test site rate/load limits (`R6`):** `automationexercise.com` can
+  return `This website is under heavy load (queue full)` under concurrent or
+  repeated traffic. `playwright.config.ts` limits execution to `workers: 1` with
+  retries (`2` in CI, `1` locally).
+- **CI subset scope:** `npm run test:ci` runs 9 core UI, E2E, and API tests
+  rather than all 23 specs on every push to keep CI runtime fast and reduce
+  queue-full errors. Run `npm.cmd test` locally for the full `tests/ui` +
+  `tests/api` catalog.
+- **Unverified exploratory gaps:** Min/max cart quantity boundaries and exact
+  invalid-payment format validation (`F13`) from Week 1 remain unautomated.
+- **Exercise D branch work:** `tests/exercise-d/` is completed and verified (`2 passed (7.2s)`) under `playwright.exercise-d.config.ts` on branch `exercise-d-ai-assisted-debugging` (see [Exercise D — AI-assisted debugging.md](<./Exercise D — AI-assisted debugging.md>)), and remains separate from `playwright.config.ts`.
+
+## 6. Human Review Decisions
+
+1. **Preserved `M20` regression signal:** Rejected weakening `M20` to click the
+   Search button; kept the Enter-key expectation with `test.fail(true, ...)`.
+2. **Restored `M07` search locator:** Fixed `#wrong_submit_search` back to
+   `#submit_search` in `tests/ui/M07-existing-product-search.spec.ts` so valid
+   product search runs accurately in `test:week2` and `test:ci`.
+3. **Unified CI Playwright command (`test:ci`):** Combined Week 2 UI,
+   Exercise C E2E, and `M18` API checks into one `playwright test` command so
+   Playwright does not overwrite `playwright-report/` across separate runs.
+4. **Targeted failure artifact uploads:** Configured GitHub Actions to upload
+   `playwright-report/` on every run and `test-results/` (traces/screenshots)
+   only on failure (`if: failure()`).
+5. **Isolated Exercise D unfinished specs:** Removed `tests/exercise-d/**` from
+   the default `playwright.config.ts` `testMatch` (keeping `playwright.exercise-d.config.ts`)
+   so broken debugging-practice files do not fail the main suite.
+6. **Synthetic test data guardrail:** Kept unique synthetic emails
+   (`createTestUser`), fictitious card values, sensitive-field masking in
+   `tests/ui/fixtures.ts`, and post-order account deletion in `Exercise C`.

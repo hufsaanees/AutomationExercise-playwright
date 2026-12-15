@@ -7,12 +7,12 @@ failure analysis. They are not reported application defects.
 
 ### Test
 
-[injected-product-search-cart-locator-failure.spec.ts](../Failure_Scenarios/injected-product-search-cart-locator-failure.spec.ts)
+[rca-injected-product-search-cart-locator-failure.spec.ts](../tests/ui/rca-injected-product-search-cart-locator-failure.spec.ts)
 
 ### Symptom
 
-Playwright timed out while waiting for a button named `Intentional missing
-button`.
+Playwright timed out after `3000 ms` while attempting to click
+`locator('#submit_search_broken')` on `/products`.
 
 ### Root cause
 
@@ -23,10 +23,12 @@ application workflow.
 
 ### Evidence
 
-- Failure type: locator resolution timeout
+- Failure type: locator resolution timeout (`3000 ms` click timeout)
 - Locator: `#submit_search_broken`
-- Playwright produced a screenshot, video, trace, and error context in
-  `test-results/`.
+- Verified via `npm.cmd run test:failures` (`test.fail()` expected failure
+  matched on `tests/ui/rca-injected-product-search-cart-locator-failure.spec.ts`).
+- When run without `test.fail()`, Playwright retains a screenshot, trace, and
+  error context in `test-results/` (and video is recorded per `playwright.config.ts`).
 
 ### Recommended remediation
 
@@ -38,7 +40,7 @@ accessible name or test identifier.
 
 ### Test
 
-[injected-cart-quantity-assertion-failure.spec.ts](../Failure_Scenarios/injected-cart-quantity-assertion-failure.spec.ts)
+[rca-injected-cart-quantity-assertion-failure.spec.ts](../tests/ui/rca-injected-cart-quantity-assertion-failure.spec.ts)
 
 ### Symptom
 
@@ -53,10 +55,13 @@ actual quantity against the wrong expected quantity.
 
 ### Evidence
 
-- Failure type: assertion mismatch
+- Failure type: assertion mismatch (`expect(locator).toHaveText('999')`)
 - Expected value: `999`
-- Actual value: the quantity displayed for the added cart item
-- Playwright produced failure artifacts in `test-results/`.
+- Actual value: `1` (the quantity displayed for Blue Top added from `/product_details/1`)
+- Verified via `npm.cmd run test:failures` (`test.fail()` expected failure
+  matched on `tests/ui/rca-injected-cart-quantity-assertion-failure.spec.ts`).
+- When run without `test.fail()`, Playwright retains failure artifacts in
+  `test-results/`.
 
 ### Recommended remediation
 

@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "types": ["node", "@playwright/test"]
   },
-  "include": ["playwright.config.ts", "tests/**/*.ts", "Manual_Test_Cases/**/*.ts"]
+  "include": ["playwright.config.ts", "tests/**/*.ts"]
 }
