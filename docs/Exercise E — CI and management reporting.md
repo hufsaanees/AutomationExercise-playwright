@@ -24,9 +24,8 @@ Pipeline steps:
 4. Run the unified CI suite (`npm run test:ci`) covering registration, login, search, product details, cart, checkout, full `Exercise C` journey, and optional API checks (`M18` products + brands) in one Playwright invocation so `playwright-report/` is not overwritten across runs.
 5. Upload `playwright-report/` (`if: always()`) and failure traces/screenshots from `test-results/` (`if: failure()`).
 
-> **Remote CI status:** [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
-> passed in 1m 22s on the pre-refactor `test:week2` workflow. Push or trigger
-> `workflow_dispatch` on GitHub to record a fresh CI run link for `test:ci`.
+> **Remote CI status:** [GitHub Actions run #6 (`main` push)](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/49572919546)
+> succeeded in `1m 41s` (`test` job `1m 37s`) on `test:ci` after merging PR #1, uploading the `playwright-report` artifact (`6.09 MB`). (Earlier pre-refactor [run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) completed in `1m 22s` on `test:week2`.)
 
 ## 2. Coverage summary (latest test scripts)
 
@@ -91,4 +90,5 @@ All timestamps below are in local time (`+05:00`), captured from session start a
 | 8. Run full 25-test Playwright suite (`npm.cmd test`) & focused `M10` re-run | `2026-12-15 19:53:22` | `2026-12-15 19:57:45` | `4m 23s` | Full suite: `24 passed, 1 failed` (`3.5m`, `M10` hit `R6` queue-full); `M10` re-run: `1 passed (4.4s)` |
 | 9. Update reports with full-suite results & prepare GitHub handoff instructions | `2026-12-15 19:57:45` | `2026-12-15 19:58:25` | `40s` | Updated `Exercise E`, `week 3 - final test summary.md`, `ai-usage-log.md`; verified `npm.cmd run build` |
 | 10. Complete Exercise D debugging (D1 + D2 fail → inspect → fix → pass) & document | `2026-12-15 20:01:38` | `2026-12-15 20:04:30` | `2m 52s` | Captured failure traces/screenshots, fixed D1 (`#submit_search`) & D2 (`'1'`), verified `2 passed (7.2s)`, created [Exercise D](<./Exercise D — AI-assisted debugging.md>) |
-| 11. Push branch & trigger remote GitHub Actions CI run | _Pending user action_ | _Pending_ | — | User to commit, push/merge to `main` (or run `workflow_dispatch`), and share the GitHub Actions run link |
+| 11. Push branch, merge PR #1, & verify remote GitHub Actions CI run (`#6` on `main`) | `2026-12-15 20:09:50` | `2026-12-15 20:17:45` | `~7m 55s` | PR run `#5` passed (`2m 33s`); merge push run `#6` ([actions/runs/49572919546](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/49572919546)) passed in `1m 41s` with `playwright-report` (`6.09 MB`) uploaded |
+| 12. Record live CI run `#6` link across Week 3 & Exercise E docs | `2026-12-15 20:17:45` | `2026-12-15 20:19:00` | `~1m 15s` | Updated `Exercise E`, `week 3 - final test summary.md`, `week 3 - live demonstration.md`, `ai-usage-log.md`, and `README.md` |

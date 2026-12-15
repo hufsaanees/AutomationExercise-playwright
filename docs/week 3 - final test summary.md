@@ -34,10 +34,11 @@ configured to:
 - Upload `playwright-report/` on every run (`if: always()`) and upload failure
   traces/screenshots from `test-results/` on failure (`if: failure()`).
 
-> **CI run status:** [GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
-> completed in 1m 22s on the earlier pre-refactor `test:week2` suite. Trigger a
-> new run via push to `main`/`master` or `workflow_dispatch` to record a fresh
-> CI run link for the updated `test:ci` workflow.
+> **CI run status:** [GitHub Actions run #6 (`main` push)](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/49572919546)
+> succeeded in `1m 41s` (`test` job `1m 37s`) on the updated `test:ci` workflow
+> after merging PR #1, uploading `playwright-report` (`6.09 MB`). (Earlier
+> pre-refactor [run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
+> completed in `1m 22s` on `test:week2`.)
 
 ## 3. Observed Local Verification Results (2026-12-15)
 

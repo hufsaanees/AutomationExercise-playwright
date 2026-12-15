@@ -116,7 +116,7 @@ videos under `videos/`. The HTML report is written to `playwright-report/`.
 - [Exercise E — CI and management reporting](docs/Exercise%20E%20%E2%80%94%20CI%20and%20management%20reporting.md)
 - [Final test summary & Exercise E management report](docs/week%203%20-%20final%20test%20summary.md)
 - [10-minute live demonstration](docs/week%203%20-%20live%20demonstration.md)
-- [Pre-refactor GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) (push or trigger `workflow_dispatch` to run the updated `test:ci` workflow)
+- [Successful GitHub Actions run #6 (`main` — `test:ci`)](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/49572919546)
 
 The current documentation and M01-M21 suite use the same naming convention.
 
