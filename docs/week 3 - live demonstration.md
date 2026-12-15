@@ -8,7 +8,7 @@
 | 4:00-6:00 | Run the two controlled failure scenarios. | `npm.cmd run test:failures`; show expected failures on `tests/ui/rca-injected-*.spec.ts` and `test-results/`. |
 | 6:00-7:30 | Explain both root causes. | `docs/week 3 - failure RCA.md`. |
 | 7:30-9:00 | Compare AI suggestions with implementation evidence. | `docs/ai-usage-log.md`. |
-| 9:00-10:00 | Close with coverage, known risk, and CI handoff. | `docs/week 3 - final test summary.md` and [pre-refactor CI run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) (push/dispatch updates for `test:ci`). |
+| 9:00-10:00 | Close with coverage, known risk, and CI handoff. | `docs/week 3 - final test summary.md`, `docs/Exercise E — CI and management reporting.md`, and [GitHub Actions run #6 (`main`)](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/49572919546). |
 
 ## Presenter commands
 
@@ -31,9 +31,8 @@ npx.cmd playwright show-report
 - `npm.cmd run test:ci` combines registration, login, search, product details,
   cart, checkout, full Exercise C journey, and `M18` products/brands API checks
   into a single HTML report (`playwright-report/`).
-- The earlier remote CI run #1 completed in 1m 22s on `test:week2`; pushing or
-  manually dispatching `.github/workflows/playwright.yml` runs the updated
-  `test:ci` suite and uploads `test-results/` on failure.
+- Remote CI run `#6` ([actions/runs/49572919546](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/49572919546)) on `main` succeeded in `1m 41s` on the updated `test:ci` suite and uploaded the `playwright-report` (`6.09 MB`) artifact.
+- GitHub displays a non-blocking Node.js 20 deprecation notice for v4 action wrappers; it did not affect the passing run.
 
 ## Completion checklist
 
