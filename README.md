@@ -1,6 +1,7 @@
 # Automation Exercise Playwright tests
 
-Week 2 deliverable: a Playwright + TypeScript automation suite for the
+Week 1 established the functional test-analysis baseline, and Week 2 delivers
+the Playwright + TypeScript automation suite for the
 [Automation Exercise](https://automationexercise.com/) practice store.
 
 ## Prerequisites
@@ -18,7 +19,23 @@ npx.cmd playwright install chromium
 `npm.cmd` is used in PowerShell environments where execution of `npm.ps1` is
 disabled by policy.
 
-## Reproducible runs
+## Week 1 - test analysis
+
+Week 1 covered the core customer journeys before automation:
+
+- Account registration, duplicate-email handling, and required-field validation.
+- Valid and invalid login, logout, and session state.
+- Product listing, product search, unmatched search, and product details.
+- Cart quantity, multiple products, removal, persistence, and totals.
+- Checkout address, order summary, synthetic purchase, empty-cart behavior, and contact-form feedback.
+- Optional products-list API validation.
+
+The Week 1 analysis is preserved in [`docs/week-1-summary.md`](docs/week-1-summary.md),
+and the current ordered implementation is mapped in [`docs/feature-map.md`](docs/feature-map.md).
+
+## Week 2 - Playwright automation
+
+### Reproducible runs
 
 ```powershell
 # TypeScript validation
@@ -27,7 +44,10 @@ npm.cmd run build
 # Week 2 smoke coverage: signup, login, search, product details, cart, checkout
 npm.cmd run test:week2
 
-# Run the full automated catalog (TC01-TC20 plus the original practice specs)
+# CI coverage: Week 2 smoke + Exercise C E2E purchase + M18 products/brands API (single HTML report)
+npm.cmd run test:ci
+
+# Run the full automated M01-M21 catalog
 npm.cmd test
 
 # Run with a visible browser
@@ -48,25 +68,28 @@ required areas:
 
 | Area | Test |
 | --- | --- |
-| Signup | TC01 - Register a new user |
-| Login | TC04 - Login with valid credentials |
-| Search | TC08 - Search for an existing product |
-| Product details | TC11 - Verify product details |
-| Cart | TC13 - Add two different products to the cart |
-| Checkout | TC16 - Verify checkout address and order summary |
+| Signup | M01 - New account registration |
+| Login | M03 - Valid login identity |
+| Search | M07 - Existing product search |
+| Product details | M09 - Product detail information |
+| Cart | M11 - Add two products |
+| Checkout | M14 - Checkout address and order summary |
 
-## Test organization
+### Test organization
 
-- `Manual_Test_Cases/TC*.spec.ts`: the documented TC01-TC20 catalog.
-- `Manual_Test_Cases/fixtures.ts`: screenshot/video checkpoint fixture with
+- `tests/ui/M*.spec.ts`: the ordered mandatory M01-M17 and M19-M21 UI catalog.
+- `tests/ui/fixtures.ts`: screenshot/video checkpoint fixture with
   sensitive-field masking.
-- `Manual_Test_Cases/helpers.ts`: reusable synthetic-user, authentication,
+- `tests/ui/helpers.ts`: reusable synthetic-user, authentication,
   product, and cart helpers.
-- `tests/`: the original signup/login learning examples.
+- `tests/ui/rca-*.spec.ts`: isolated RCA scenarios.
+- `tests/api/`: optional API coverage, including M18 (the only non-UI catalog item).
 - `playwright.config.ts`: Chromium project, base URL, retries, and failure
   artifact settings.
 
-## Assertions and artifacts
+## Week 3 - validation and evidence
+
+### Assertions and artifacts
 
 Tests use Playwright role, label, text, URL, and data-attribute locators with
 explicit `expect` assertions for page state and business outcomes. On failure,
@@ -79,48 +102,53 @@ npx.cmd playwright show-trace test-results/<failed-test>/trace.zip
 The custom fixture also stores checkpoint screenshots under `screenshots/` and
 videos under `videos/`. The HTML report is written to `playwright-report/`.
 
-## Week 3 evidence
+### Assignment documentation (in delivery order)
 
-- [Week 3 activity log](docs/week%203%20-%20AI%20QA%20workflow%20operator.md)
-- [AI usage log](docs/week%203%20-%20AI%20usage%20log.md)
-- [Final test summary](docs/week%203%20-%20final%20test%20summary.md)
+- [Week 1 test analysis summary](docs/week-1-summary.md)
+- [Test cases](docs/test-cases.md)
+- [Exercise B — Manual exploratory testing](docs/Exercise%20B%20%E2%80%94%20Manual%20exploratory%20testing.md)
+- [Exercise C — First Playwright journey](docs/Exercise%20C%20%E2%80%94%20First%20Playwright%20journey.md)
+- [Exercise D — AI-assisted debugging](docs/Exercise%20D%20%E2%80%94%20AI-assisted%20debugging.md)
+- [Feature map](docs/feature-map.md)
+- [AI usage log](docs/ai-usage-log.md)
+- [Defects and observations](docs/defects-and-observations.md)
 - [Failure RCA records](docs/week%203%20-%20failure%20RCA.md)
+- [Exercise E — CI and management reporting](docs/Exercise%20E%20%E2%80%94%20CI%20and%20management%20reporting.md)
+- [Final test summary & Exercise E management report](docs/week%203%20-%20final%20test%20summary.md)
 - [10-minute live demonstration](docs/week%203%20-%20live%20demonstration.md)
-- [Feature/risk traceability](docs/week%203%20-%20feature%20risk%20traceability.md)
-- [Learning reflection](docs/week%203%20-%20learning%20reflection.md)
-- [Successful GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678)
+- [Pre-refactor GitHub Actions run #1](https://github.com/hufsaanees/AutomationExercise-playwright/actions/runs/48106878678) (push or trigger `workflow_dispatch` to run the updated `test:ci` workflow)
 
-Week 3 assignment status: complete. The CI workflow passed the TypeScript
-check and the Week 2 smoke suite, and uploaded the Playwright report and test
-results as artifacts.
+The current documentation and M01-M21 suite use the same naming convention.
 
-## AI prompt-to-code examples
+### AI prompt-to-code examples
 
 1. Prompt: “Create a Playwright test for a new user registration with a unique
    synthetic email. Verify the account-created message, logged-in state, and
    clean up by deleting the account.”
 
-   Resulting pattern: `TC01-register-new-user.spec.ts` creates a timestamped
+   Resulting pattern: `M01-new-account-registration.spec.ts` creates a timestamped
    email and asserts each state transition.
 
 2. Prompt: “Automate product search and verify every visible result matches the
    search term. Use resilient locators and assert the results heading.”
 
-   Resulting pattern: `TC08-search-existing-product.spec.ts` submits the search
+   Resulting pattern: `M07-existing-product-search.spec.ts` submits the search
    and verifies the matching product cards.
 
 3. Prompt: “Verify checkout shows the saved delivery address, order summary,
    and comments field after adding a product.”
 
-   Resulting pattern: `TC16-checkout-address-summary.spec.ts` adds a product,
+   Resulting pattern: `M14-checkout-address-order-summary.spec.ts` adds a product,
    opens checkout, and asserts those checkout sections.
 
-## Known manual finding
+### Known manual finding
 
-TC10 documents a manual failure: pressing Enter in the product search field did
+M20 documents a manual failure: pressing Enter in the product search field did
 not trigger search. Its automated test keeps the expected behavior and should
 remain visible as a regression signal; the assertion must not be weakened just
 to force a pass.
 
 Manual results and exploratory findings are recorded separately in
-`docs/manual-test-cases.md`.
+[`docs/test-cases.md`](docs/test-cases.md) and
+[`docs/Exercise B — Manual exploratory testing.md`](docs/Exercise%20B%20%E2%80%94%20Manual%20exploratory%20testing.md), under the
+Exercise B heading.

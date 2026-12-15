@@ -3,11 +3,12 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
-    "test:api": "playwright test API_Test_Cases/api-products-brands.spec.ts",
-    "test:failures": "playwright test Failure_Scenarios",
+    "test:api": "playwright test tests/api",
+    "test:ci": "playwright test tests/ui/M01-new-account-registration.spec.ts tests/ui/M03-valid-login-identity.spec.ts tests/ui/M07-existing-product-search.spec.ts tests/ui/M09-product-detail-information.spec.ts tests/ui/M11-add-two-products.spec.ts tests/ui/M14-checkout-address-order-summary.spec.ts \"tests/ui/Exercise C - Playwright journey.spec.ts\" tests/api/M18-products-list-api.spec.ts",
+    "test:failures": "playwright test tests/ui/rca-injected-product-search-cart-locator-failure.spec.ts tests/ui/rca-injected-cart-quantity-assertion-failure.spec.ts",
     "test:headed": "playwright test --headed",
-    "test:week2": "playwright test Manual_Test_Cases/TC01-register-new-user.spec.ts Manual_Test_Cases/TC04-login-valid-credentials.spec.ts Manual_Test_Cases/TC08-search-existing-product.spec.ts Manual_Test_Cases/TC11-verify-product-details.spec.ts Manual_Test_Cases/TC13-add-two-products.spec.ts Manual_Test_Cases/TC16-checkout-address-summary.spec.ts",
-    "test:headed:register": "playwright test tests/test-case-1-register-user.spec.ts --headed",
+    "test:week2": "playwright test tests/ui/M01-new-account-registration.spec.ts tests/ui/M03-valid-login-identity.spec.ts tests/ui/M07-existing-product-search.spec.ts tests/ui/M09-product-detail-information.spec.ts tests/ui/M11-add-two-products.spec.ts tests/ui/M14-checkout-address-order-summary.spec.ts",
+    "test:headed:register": "playwright test tests/ui/M01-new-account-registration.spec.ts --headed",
     "test:debug": "playwright test --debug",
     "build": "tsc --noEmit"
   },
