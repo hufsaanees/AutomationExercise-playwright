@@ -1,7 +1,8 @@
 import { expect, test } from './fixtures';
 
-test('M21 - Attempt checkout with an empty cart', async ({ page }) => {
-  await page.goto('/view_cart', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Cart is empty!')).toBeVisible();
-  await expect(page.getByText('Proceed To Checkout')).not.toBeVisible();
+test('M21 - Attempt checkout with an empty cart', async ({ page, pages }) => {
+  const { cart } = pages;
+  await cart.goto();
+  await expect(cart.emptyCartMessage).toBeVisible();
+  await expect(cart.proceedToCheckoutButton).not.toBeVisible();
 });

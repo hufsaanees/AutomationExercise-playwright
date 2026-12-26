@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto';
 
-import { expect, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
+
+import { PageObjects } from './PageObjects';
+import { AccountDetails } from './pages/AccountInformationPage';
+import testData from '../data/test-data.json';
 
 export type TestUser = {
   username: string;
@@ -8,77 +12,101 @@ export type TestUser = {
   password: string;
 };
 
-export function createTestUser(prefix: string): TestUser {
-  const id = `${Date.now()}.${randomUUID()}`;
-  return {
+type UserProfile = {
+  username: string;
+  password?: string;
+  emailPrefix: string;
+  firstName?: string;
+  lastName?: string;
+  company?: string;
+  address2?: string;
+  mobileNumber?: string;
+  newsletter?: boolean;
+  optin?: boolean;
+};
+
+function profileFor(prefix: string): UserProfile {
+  const profiles = testData.users as Record<string, UserProfile>;
+  const profile = Object.entries(profiles).find(([key]) => key.toLowerCase() === prefix.toLowerCase())?.[1];
+  return profile ?? {
     username: `${prefix} Synthetic User`,
-    email: `${prefix.toLowerCase()}.${id}@example.com`,
     password: `${prefix}Synthetic@123`,
+    emailPrefix: prefix.toLowerCase(),
   };
 }
 
-export async function registerUser(page: Page, user: TestUser): Promise<void> {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveTitle(/Automation Exercise/i);
-  await page.getByRole('link', { name: /Signup \/ Login/i }).click();
-  await expect(page.getByText('New User Signup!')).toBeVisible();
-  await page.locator('[data-qa="signup-name"]').fill(user.username);
-  await page.locator('[data-qa="signup-email"]').fill(user.email);
-  await page.locator('[data-qa="signup-button"]').click();
-  await expect(page.getByText(/ENTER ACCOUNT INFORMATION/i)).toBeVisible();
-  await page.locator('#id_gender1').check();
-  await page.locator('[data-qa="password"]').fill(user.password);
-  await page.locator('[data-qa="days"]').selectOption('10');
-  await page.locator('[data-qa="months"]').selectOption('5');
-  await page.locator('[data-qa="years"]').selectOption('1990');
-  await page.locator('[data-qa="first_name"]').fill('Synthetic');
-  await page.locator('[data-qa="last_name"]').fill('Tester');
-  await page.locator('[data-qa="company"]').fill('Automation Exercise QA');
-  await page.locator('[data-qa="address"]').fill('123 Synthetic Street');
-  await page.locator('[data-qa="address2"]').fill('Suite 1');
-  await page.locator('[data-qa="country"]').selectOption({ label: 'United States' });
-  await page.locator('[data-qa="state"]').fill('California');
-  await page.locator('[data-qa="city"]').fill('San Francisco');
-  await page.locator('[data-qa="zipcode"]').fill('94105');
-  await page.locator('[data-qa="mobile_number"]').fill('5550100199');
-  await page.locator('[data-qa="create-account"]').click();
-  await expect(page.getByText(/ACCOUNT CREATED!/i)).toBeVisible();
-  await page.locator('[data-qa="continue-button"]').click();
-  await expect(page.getByText(`Logged in as ${user.username}`)).toBeVisible();
+export function getAccountDetails(prefix: string): AccountDetails {
+  const profile = profileFor(prefix);
+  return {
+    birthDay: testData.account.birthDay,
+    birthMonth: testData.account.birthMonth,
+    birthYear: testData.account.birthYear,
+    country: testData.account.country,
+    ...testData.account.defaultDetails,
+    firstName: profile.firstName ?? testData.account.defaultDetails.firstName,
+    lastName: profile.lastName ?? testData.account.defaultDetails.lastName,
+    company: profile.company ?? testData.account.defaultDetails.company,
+    address2: profile.address2 ?? testData.account.defaultDetails.address2,
+    mobileNumber: profile.mobileNumber ?? testData.account.defaultDetails.mobileNumber,
+    newsletter: profile.newsletter,
+    optin: profile.optin,
+  };
 }
 
-export async function loginUser(page: Page, user: TestUser): Promise<void> {
-  await page.goto('/login', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Login to your account')).toBeVisible();
-  await page.locator('[data-qa="login-email"]').fill(user.email);
-  await page.locator('[data-qa="login-password"]').fill(user.password);
-  await page.locator('[data-qa="login-button"]').click();
-  await expect(page.getByText(`Logged in as ${user.username}`)).toBeVisible();
+export function createTestUser(prefix: string): TestUser {
+  const id = `${Date.now()}.${randomUUID()}`;
+  const profile = profileFor(prefix);
+  return {
+    username: profile.username,
+    email: `${profile.emailPrefix}.${id}@example.com`,
+    password: profile.password ?? `${prefix}Synthetic@123`,
+  };
 }
 
-export async function logoutUser(page: Page): Promise<void> {
-  await page.getByRole('link', { name: /Logout/i }).click();
-  await expect(page.getByText('Login to your account')).toBeVisible();
+export async function registerUser(pages: PageObjects, user: TestUser): Promise<void> {
+  const { home, signupLogin, account } = pages;
+  await home.goto();
+  await expect(home.page).toHaveTitle(/Automation Exercise/i);
+  await home.openSignupLogin();
+  await expect(signupLogin.newUserSignupHeading).toBeVisible();
+  await signupLogin.startSignup(user.username, user.email);
+  await expect(account.heading).toBeVisible();
+  await account.fillAccount(user.password, getAccountDetails(user.email.split('.')[0]));
+  await account.createAccount();
+  await expect(account.accountCreatedMessage).toBeVisible();
+  await account.continueAfterCreation();
+  await expect(home.loggedInAs(user.username)).toBeVisible();
 }
 
-export async function addProduct(page: Page, productName: string, quantity = 1): Promise<void> {
-  await page.goto('/products', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('All Products')).toBeVisible();
-  const product = page.locator('.single-products').filter({ hasText: productName }).first();
-  await expect(product).toBeVisible();
-  await product.getByText('Add to cart', { exact: true }).click();
+export async function loginUser(pages: PageObjects, user: TestUser): Promise<void> {
+  const { signupLogin: login, home } = pages;
+  await login.goto();
+  await expect(login.loginHeading).toBeVisible();
+  await login.login(user.email, user.password);
+  await expect(home.loggedInAs(user.username)).toBeVisible();
+}
+
+export async function logoutUser(pages: PageObjects): Promise<void> {
+  const { home, signupLogin: login } = pages;
+  await home.logout();
+  await expect(login.loginHeading).toBeVisible();
+}
+
+export async function addProduct(pages: PageObjects, productId: string, productName: string, quantity = 1): Promise<void> {
+  const { products, productDetails: details, cartModal: modal } = pages;
+  await products.goto();
+  await expect(products.allProductsHeading).toBeVisible();
+  await expect(products.productCard(productName)).toBeVisible();
+  await products.addProduct(productName);
   if (quantity > 1) {
-    await page.goto('/product_details/1', { waitUntil: 'domcontentloaded' });
-    await page.locator('#quantity').fill(String(quantity));
-    await page.getByRole('button', { name: /Add to cart/i }).click();
+    await details.goto(productId);
+    await details.setQuantity(quantity);
+    await details.addToCart();
   }
-  const continueShopping = page.getByRole('button', { name: /Continue Shopping/i });
-  if (await continueShopping.isVisible()) {
-    await continueShopping.click();
-  }
+  await modal.continueShoppingIfVisible();
 }
 
-export async function openCart(page: Page): Promise<void> {
-  await page.getByRole('link', { name: /Cart/i }).click();
-  await expect(page).toHaveURL(/view_cart/);
+export async function openCart(pages: PageObjects): Promise<void> {
+  await pages.cart.openCart();
+  await expect(pages.cart.page).toHaveURL(/view_cart/);
 }

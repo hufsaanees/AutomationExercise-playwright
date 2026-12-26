@@ -1,9 +1,10 @@
-import { test } from '@playwright/test';
+import { test } from './fixtures';
+import testData from '../data/test-data.json';
 
-test('Week 3: Investigate 2 injected failures - product-search/cart locator', async ({ page }) => {
+test('Week 3: Investigate 2 injected failures - product-search/cart locator', async ({ page, pages }) => {
   test.fail(true, 'Injected failure: the product-search locator is intentionally broken.');
 
-  await page.goto('/products', { waitUntil: 'domcontentloaded' });
-  await page.getByPlaceholder('Search Product').fill('Blue Top');
-  await page.locator('#submit_search_broken').click({ timeout: 3000 });
+  const { products } = pages;
+  await products.goto();
+  await products.searchWithBrokenButton(testData.products.blueTop.name);
 });

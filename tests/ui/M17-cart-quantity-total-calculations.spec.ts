@@ -1,21 +1,22 @@
 import { expect, test } from './fixtures';
 
 import { createTestUser, registerUser } from './helpers';
+import testData from '../data/test-data.json';
 
-test('M17 - Cross-check displayed cart quantity and total calculations', async ({ page }) => {
+test('M17 - Cross-check displayed cart quantity and total calculations', async ({ pages }) => {
   const user = createTestUser('M17');
-  await registerUser(page, user);
-  for (const productId of ['1', '2']) {
-    await page.goto(`/product_details/${productId}`, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: /Add to cart/i }).click();
-    await page.getByRole('button', { name: /Continue Shopping/i }).click();
+  const { productDetails: details, cartModal: modal, cart, checkout } = pages;
+  await registerUser(pages, user);
+  for (const productId of [testData.products.blueTop.id, testData.products.menTshirt.id]) {
+    await details.goto(productId);
+    await details.addToCart();
+    await modal.continueShoppingIfVisible();
   }
-  await page.getByRole('link', { name: /Cart/i }).click();
-  await expect(page.locator('#cart_info_table tbody tr').filter({ hasText: 'Blue Top' })).toContainText('Rs. 500');
-  await expect(page.locator('#cart_info_table tbody tr').filter({ hasText: 'Men Tshirt' })).toContainText('Rs. 400');
-  await page.getByText('Proceed To Checkout').click();
-  await expect(page.getByText('Review Your Order')).toBeVisible();
-  const checkoutTable = page.locator('table').filter({ hasText: 'Blue Top' });
-  await expect(checkoutTable).toContainText('Blue Top');
-  await expect(checkoutTable).toContainText('Men Tshirt');
+  await cart.openCart();
+  await expect(cart.row(testData.products.blueTop.name)).toContainText(testData.products.blueTop.price);
+  await expect(cart.row(testData.products.menTshirt.name)).toContainText(testData.products.menTshirt.price);
+  await cart.proceedToCheckout();
+  await expect(checkout.reviewOrderHeading).toBeVisible();
+  await expect(checkout.orderItem(testData.products.blueTop.name)).toContainText(testData.products.blueTop.name);
+  await expect(checkout.orderItem(testData.products.menTshirt.name)).toContainText(testData.products.menTshirt.name);
 });

@@ -2,6 +2,8 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import { test as base, expect } from '@playwright/test';
+import { createPageObjects, PageObjects } from './PageObjects';
+import { UiActions } from './UiActions';
 
 function artifactName(testInfo: { title: string }): { folder: string; stamp: string } {
   const tc = testInfo.title.match(/TC\d+/i)?.[0].toUpperCase() ?? 'UNKNOWN';
@@ -28,7 +30,12 @@ const sensitiveFieldMask = `
   }
 `;
 
-export const test = base.extend({
+type FrameworkFixtures = {
+  actions: UiActions;
+  pages: PageObjects;
+};
+
+export const test = base.extend<FrameworkFixtures>({
   page: async ({ page }, use, testInfo) => {
     // Leave enough time for the headed browser video to flush during teardown.
     testInfo.setTimeout(Math.max(testInfo.timeout, 60_000));
@@ -93,6 +100,12 @@ export const test = base.extend({
         await videoSave;
       }
     }
+  },
+  actions: async ({ page }, use) => {
+    await use(new UiActions(page));
+  },
+  pages: async ({ page, actions }, use) => {
+    await use(createPageObjects(page, actions));
   },
 });
 

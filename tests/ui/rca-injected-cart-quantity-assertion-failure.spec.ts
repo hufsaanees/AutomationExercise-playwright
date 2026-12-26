@@ -1,11 +1,13 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
+import testData from '../data/test-data.json';
 
-test('Week 3: Investigate 2 injected failures - cart quantity assertion', async ({ page }) => {
+test('Week 3: Investigate 2 injected failures - cart quantity assertion', async ({ page, pages }) => {
   test.fail(true, 'Injected failure: the expected cart quantity is intentionally incorrect.');
 
-  await page.goto('/product_details/1', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: /Add to cart/i }).click();
-  await page.getByRole('button', { name: /Continue Shopping/i }).click();
-  await page.getByRole('link', { name: /Cart/i }).click();
-  await expect(page.locator('.cart_quantity button').first()).toHaveText('999');
+  const { productDetails: details, cartModal: modal, cart } = pages;
+  await details.goto(testData.products.blueTop.id);
+  await details.addToCart();
+  await modal.continueShoppingIfVisible();
+  await cart.openCart();
+  await expect(cart.firstQuantity()).toHaveText('999');
 });

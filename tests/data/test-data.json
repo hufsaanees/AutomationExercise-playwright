@@ -1,0 +1,63 @@
+{
+  "site": {
+    "title": "Automation Exercise"
+  },
+  "account": {
+    "birthDay": "10",
+    "birthMonth": "5",
+    "birthYear": "1990",
+    "country": "United States",
+    "defaultDetails": {
+      "firstName": "Synthetic",
+      "lastName": "Tester",
+      "company": "Automation Exercise QA",
+      "address": "123 Synthetic Street",
+      "address2": "Suite 1",
+      "state": "California",
+      "city": "San Francisco",
+      "zipcode": "94105",
+      "mobileNumber": "5550100199"
+    }
+  },
+  "users": {
+    "M01": { "username": "M01 Synthetic User", "password": "M01Synthetic@123", "emailPrefix": "m01", "firstName": "M01", "lastName": "Tester", "company": "M01 Synthetic Company", "address2": "Suite 1", "mobileNumber": "5550100123", "newsletter": true, "optin": true },
+    "M02": { "username": "M02 Synthetic User", "password": "M02Synthetic@123", "emailPrefix": "m02", "firstName": "M02", "lastName": "Tester", "company": "M02 Synthetic Company", "address2": "Suite 2", "mobileNumber": "5550100124" },
+    "M04": { "username": "M04 Synthetic User", "password": "M04Synthetic@123", "emailPrefix": "m04" },
+    "M05": { "username": "M05 Synthetic User", "password": "M05Synthetic@123", "emailPrefix": "m05" },
+    "M13": { "username": "M13 Synthetic User", "password": "M13Synthetic@123", "emailPrefix": "m13" },
+    "M14": { "username": "M14 Synthetic User", "password": "M14Synthetic@123", "emailPrefix": "m14" },
+    "M15": { "username": "M15 Synthetic User", "password": "M15Synthetic@123", "emailPrefix": "m15" },
+    "M17": { "username": "M17 Synthetic User", "password": "M17Synthetic@123", "emailPrefix": "m17" },
+    "M19": { "username": "M19 Synthetic User", "emailPrefix": "m19" },
+    "ExerciseC": { "username": "ExerciseC Synthetic User", "password": "ExerciseCSynthetic@123", "emailPrefix": "exercisec" }
+  },
+  "products": {
+    "blueTop": { "id": "1", "name": "Blue Top", "price": "Rs. 500", "quantity": "1", "quantityThree": "3", "totalForQuantityThree": "Rs. 1500", "category": "Category: Women > Tops", "availability": "Availability: In Stock" },
+    "menTshirt": { "id": "2", "name": "Men Tshirt", "price": "Rs. 400", "quantity": "1" }
+  },
+  "search": {
+    "existing": "Blue Top",
+    "unmatched": "M08 Nonexistent Product"
+  },
+  "payment": {
+    "name": "Synthetic Test Buyer",
+    "cardNumber": "4111111111111111",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2030"
+  },
+  "contact": {
+    "name": "M16 Synthetic User",
+    "emailSubject": "M16 synthetic subject",
+    "emailMessage": "M16 synthetic message",
+    "missingEmailSubject": "M16 missing email",
+    "missingEmailMessage": "Email is intentionally empty"
+  },
+  "negative": {
+    "wrongPassword": "WrongPassword@123"
+  },
+  "comments": {
+    "m15Order": "M15 synthetic order",
+    "exerciseCOrder": "Exercise C synthetic test order"
+  }
+}

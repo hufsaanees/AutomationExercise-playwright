@@ -1,10 +1,11 @@
 import { expect, test } from './fixtures';
+import testData from '../data/test-data.json';
 
-test('M20 - Search existing product using Enter key', async ({ page }) => {
+test('M20 - Search existing product using Enter key', async ({ page, pages }) => {
   test.fail(true, 'Known application defect: Enter does not submit product search');
-  await page.goto('/products', { waitUntil: 'domcontentloaded' });
-  await page.getByPlaceholder('Search Product').fill('Blue Top');
-  await page.getByPlaceholder('Search Product').press('Enter');
-  await expect(page.getByText('Searched Products')).toBeVisible();
-  await expect(page.getByText('Blue Top', { exact: true }).first()).toBeVisible();
+  const { products } = pages;
+  await products.goto();
+  await products.searchWithEnter(testData.products.blueTop.name);
+  await expect(products.searchedProductsHeading).toBeVisible();
+  await expect(products.productName(testData.products.blueTop.name)).toBeVisible();
 });

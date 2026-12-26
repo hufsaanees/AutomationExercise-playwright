@@ -1,13 +1,15 @@
 import { expect, test } from './fixtures';
+import testData from '../data/test-data.json';
 
-test('M12 - Remove product from cart; verify state updates', async ({ page }) => {
-  for (const productId of ['1', '2']) {
-    await page.goto(`/product_details/${productId}`, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: /Add to cart/i }).click();
-    await page.getByRole('button', { name: /Continue Shopping/i }).click();
+test('M12 - Remove product from cart; verify state updates', async ({ page, pages }) => {
+  const { productDetails: details, cartModal: modal, cart } = pages;
+  for (const productId of [testData.products.blueTop.id, testData.products.menTshirt.id]) {
+    await details.goto(productId);
+    await details.addToCart();
+    await modal.continueShoppingIfVisible();
   }
-  await page.getByRole('link', { name: /Cart/i }).click();
-  await page.locator('#cart_info_table tbody tr').filter({ hasText: 'Blue Top' }).locator('.cart_quantity_delete').click();
-  await expect(page.locator('#cart_info_table tbody tr').filter({ hasText: 'Blue Top' })).toHaveCount(0);
-  await expect(page.locator('#cart_info_table tbody tr').filter({ hasText: 'Men Tshirt' })).toHaveCount(1);
+  await cart.openCart();
+  await cart.remove(testData.products.blueTop.name);
+  await expect(cart.row(testData.products.blueTop.name)).toHaveCount(0);
+  await expect(cart.row(testData.products.menTshirt.name)).toHaveCount(1);
 });
