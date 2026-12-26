@@ -232,6 +232,7 @@ Useful focused commands from [`package.json`](../package.json) include:
 
 ```powershell
 npm.cmd run test:ci
+npm.cmd run test:all
 npm.cmd run test:api
 npm.cmd run test:failures
 npm.cmd run test:headed
@@ -318,6 +319,7 @@ Treat a queue-full or blank-page failure as an environment signal first. Inspect
 ### Coverage and command scope
 
 - `npm.cmd run test:ci` is an intentionally selected smoke/CI subset covering representative UI, Exercise C, and API checks; it is not a replacement for `npm.cmd test`.
+- `npm.cmd run test:all` runs the complete main UI/API catalog and the separate Exercise D configuration.
 - `npm.cmd test` covers the main `tests/ui/` and `tests/api/` catalog under [`playwright.config.ts`](../playwright.config.ts).
 - Run the Exercise D command separately when its files are changed.
 - `npm.cmd run test:api` validates the optional products/brands API coverage and should be run when API contracts or API test utilities change.

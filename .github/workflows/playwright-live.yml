@@ -30,8 +30,11 @@ jobs:
       - name: TypeScript build check
         run: npm run build
 
-      - name: Run Playwright live-site suite
-        run: npm run test:ci
+      - name: Run full UI and API suite
+        run: npm test
+
+      - name: Run Exercise D suite
+        run: npx playwright test --config=playwright.exercise-d.config.ts
 
       - name: Upload Playwright HTML report
         if: always()
