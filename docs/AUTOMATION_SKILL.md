@@ -248,6 +248,13 @@ Validation requirements:
 - Preserve configured screenshots, videos, traces, and HTML reports. The shared fixture also captures navigation checkpoints and masks sensitive fields in screenshots.
 - Report the exact commands and outcomes, including expected failures or environmental limitations.
 
+### GitHub Actions execution model
+
+- [`Playwright CI`](../.github/workflows/playwright.yml) runs the deterministic TypeScript build on every push and pull request.
+- [`Playwright live-site tests`](../.github/workflows/playwright-live.yml) runs the live AutomationExercise smoke suite manually or on the weekly schedule.
+- Keep live-site failures visible with their reports and traces; do not convert them into skipped tests or suppress their assertions.
+- Treat Cloudflare challenges, DNS failures, queue-full pages, and other public-site outages as external-environment failures. Diagnose them from the retained artifacts before changing test logic.
+
 ## 11. Change Checklist
 
 Before finalizing automation work, confirm:
