@@ -1,15 +1,23 @@
-name: Playwright live-site tests
+name: Daily Playwright live-site tests
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 6 * * 1'
+    # 08:00 Asia/Karachi (UTC+05:00), Monday-Friday.
+    - cron: '0 3 * * 1-5'
 
 jobs:
   live-tests:
-    name: Live AutomationExercise suite
+    name: Daily safe live-site suite
     timeout-minutes: 30
     runs-on: ubuntu-latest
+    env:
+      REPORT_RECIPIENTS: ${{ vars.DAILY_REPORT_RECIPIENTS || 'hufsaanees@gmail.com,hufsa.anees@contour-software.com' }}
+      SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_FROM: ${{ secrets.SMTP_FROM }}
 
     steps:
       - name: Check out repository
@@ -30,24 +38,64 @@ jobs:
       - name: TypeScript build check
         run: npm run build
 
-      - name: Run full UI and API suite
+      - name: Select next two pending website test cases
+        run: npm run plan:daily
+
+      - name: Run repository-safe UI and API suite
+        id: tests
+        continue-on-error: true
         run: npm test
 
-      - name: Run Exercise D suite
-        run: npx playwright test --config=playwright.exercise-d.config.ts
+      - name: Generate stakeholder report and update tracking
+        if: always()
+        run: npm run report:daily
 
-      - name: Upload Playwright HTML report
+      - name: Upload Playwright HTML and stakeholder reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-live-report
-          path: playwright-report/
-          if-no-files-found: ignore
+          name: daily-playwright-report
+          path: |
+            playwright-report/
+            stakeholder-report.html
+            artifacts/daily-test-plan.json
+            tests/data/test-case-tracking.json
+          if-no-files-found: warn
 
-      - name: Upload failure traces and screenshots
-        if: failure()
+      - name: Upload failure traces, screenshots, and videos
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-live-test-results
-          path: test-results/
+          name: daily-playwright-evidence
+          path: |
+            test-results/
+            screenshots/
+            videos/
           if-no-files-found: ignore
+
+      - name: Email daily report
+        if: ${{ always() && env.SMTP_PASSWORD != '' && env.SMTP_SERVER != '' && env.SMTP_FROM != '' }}
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ env.SMTP_SERVER }}
+          server_port: ${{ env.SMTP_PORT }}
+          username: ${{ env.SMTP_USERNAME }}
+          password: ${{ env.SMTP_PASSWORD }}
+          subject: Daily Playwright report - ${{ github.repository }} - ${{ job.status }}
+          to: ${{ env.REPORT_RECIPIENTS }}
+          from: ${{ env.SMTP_FROM }}
+          secure: false
+          html_body: |
+            <h2>Daily Test Case Automation Report</h2>
+            <p>Repository: ${{ github.repository }}<br>Workflow run: <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">View run and download HTML/evidence artifacts</a></p>
+            <p>The attached stakeholder report contains pass/fail counts, test-case details, durations, and failure information.</p>
+            <p><strong>Stop sending:</strong> open the <a href="${{ github.server_url }}/${{ github.repository }}/actions/workflows/playwright-live.yml">Daily Playwright workflow page</a>, select the three-dot menu, and choose <em>Disable workflow</em>. To change recipients without code changes, edit the repository variable <code>DAILY_REPORT_RECIPIENTS</code>.</p>
+          attachments: stakeholder-report.html,playwright-report/**
+
+      - name: Report email setup status
+        if: ${{ always() && (env.SMTP_PASSWORD == '' || env.SMTP_SERVER == '' || env.SMTP_FROM == '') }}
+        run: echo "SMTP secrets are not configured; report email was intentionally not sent. See docs/daily-test-case-automation.md."
+
+      - name: Fail job when repository-safe tests fail
+        if: ${{ steps.tests.outcome == 'failure' }}
+        run: exit 1

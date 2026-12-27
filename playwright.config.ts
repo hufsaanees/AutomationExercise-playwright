@@ -14,7 +14,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
   timeout: 60_000,
-  reporter: 'html',
+  reporter: [
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ['json', { outputFile: 'artifacts/playwright-results.json' }],
+  ],
   use: {
     baseURL: 'https://automationexercise.com',
     actionTimeout: 15_000,
