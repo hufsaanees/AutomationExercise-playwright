@@ -1,0 +1,265 @@
+{
+  "lastUpdated": "2026-12-27T20:59:55.148Z",
+  "cases": [
+    {
+      "id": "TC01",
+      "title": "Register User",
+      "status": "Covered",
+      "script": "tests/ui/M01-new-account-registration.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC02",
+      "title": "Login User with correct email and password",
+      "status": "Covered",
+      "script": "tests/ui/M03-valid-login-identity.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC03",
+      "title": "Login User with incorrect email and password",
+      "status": "Covered",
+      "script": "tests/ui/M04-invalid-login-session-state.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC04",
+      "title": "Logout User",
+      "status": "Covered",
+      "script": "tests/ui/M05-logout-signed-out-state.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC05",
+      "title": "Register User with existing email",
+      "status": "Covered",
+      "script": "tests/ui/M02-existing-email-registration.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC06",
+      "title": "Contact Us Form",
+      "status": "Covered",
+      "script": "tests/ui/M16-contact-form-feedback.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC07",
+      "title": "Verify Test Cases Page",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC08",
+      "title": "Verify All Products and product detail page",
+      "status": "Covered",
+      "script": "tests/ui/M06-product-listing.spec.ts; tests/ui/M09-product-detail-information.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC09",
+      "title": "Search Product",
+      "status": "Covered",
+      "script": "tests/ui/M07-existing-product-search.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC10",
+      "title": "Verify Subscription in home page",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC11",
+      "title": "Verify Subscription in Cart page",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC12",
+      "title": "Add Products in Cart",
+      "status": "Covered",
+      "script": "tests/ui/M11-add-two-products.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC13",
+      "title": "Verify Product quantity in Cart",
+      "status": "Covered",
+      "script": "tests/ui/M10-increase-product-quantity.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC14",
+      "title": "Place Order: Register while Checkout",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC15",
+      "title": "Place Order: Register before Checkout",
+      "status": "Covered",
+      "script": "tests/ui/M15-synthetic-account-purchase.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC16",
+      "title": "Place Order: Login before Checkout",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC17",
+      "title": "Remove Products From Cart",
+      "status": "Covered",
+      "script": "tests/ui/M12-remove-product-from-cart.spec.ts",
+      "dateAutomated": "2026-12-15",
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC18",
+      "title": "View Category Products",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC19",
+      "title": "View and Cart Brand Products",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC20",
+      "title": "Search Products and Verify Cart After Login",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC21",
+      "title": "Add review on product",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC22",
+      "title": "Add to cart from Recommended items",
+      "status": "Covered",
+      "script": "tests/ui/TC22-add-recommended-item-to-cart.spec.ts",
+      "dateAutomated": "2026-12-27",
+      "lastExecutionStatus": "expected",
+      "durationMs": 12514,
+      "failureDetails": null
+    },
+    {
+      "id": "TC23",
+      "title": "Verify address details in checkout page",
+      "status": "Covered",
+      "script": "tests/ui/TC23-verify-checkout-address-details.spec.ts",
+      "dateAutomated": "2026-12-27",
+      "lastExecutionStatus": "expected",
+      "durationMs": 9394,
+      "failureDetails": null
+    },
+    {
+      "id": "TC24",
+      "title": "Download Invoice after purchase order",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC25",
+      "title": "Verify Scroll Up using Arrow button and Scroll Down",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    },
+    {
+      "id": "TC26",
+      "title": "Verify Scroll Up without Arrow button and Scroll Down",
+      "status": "Pending",
+      "script": null,
+      "dateAutomated": null,
+      "lastExecutionStatus": "Not run",
+      "durationMs": null,
+      "failureDetails": null
+    }
+  ]
+}
