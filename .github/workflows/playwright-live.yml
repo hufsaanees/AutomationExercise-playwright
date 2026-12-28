@@ -6,6 +6,9 @@ on:
     # 08:00 Asia/Karachi (UTC+05:00), Monday-Friday.
     - cron: '0 3 * * 1-5'
 
+permissions:
+  contents: write
+
 jobs:
   live-tests:
     name: Daily safe live-site suite
@@ -18,6 +21,8 @@ jobs:
       SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
       SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       SMTP_FROM: ${{ secrets.SMTP_FROM }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
 
     steps:
       - name: Check out repository
@@ -41,6 +46,13 @@ jobs:
       - name: Select next two pending website test cases
         run: npm run plan:daily
 
+      - name: Generate code for the selected pending cases
+        id: automation
+        run: npm run automate:daily
+
+      - name: Validate generated TypeScript
+        run: npm run build
+
       - name: Run repository-safe UI and API suite
         id: tests
         continue-on-error: true
@@ -59,6 +71,7 @@ jobs:
             playwright-report/
             stakeholder-report.html
             artifacts/daily-test-plan.json
+            artifacts/daily-automation-result.json
             tests/data/test-case-tracking.json
           if-no-files-found: warn
 
@@ -72,6 +85,20 @@ jobs:
             screenshots/
             videos/
           if-no-files-found: ignore
+
+      - name: Commit and push validated generated tests
+        if: ${{ steps.tests.outcome == 'success' && steps.automation.outcome == 'success' }}
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/ui tests/data/test-data.json tests/data/test-case-tracking.json docs
+          if git diff --cached --quiet; then
+            echo "No generated source or tracking changes to commit."
+            exit 0
+          fi
+          git commit -m "Automate next pending website test cases"
+          git push origin HEAD:${GITHUB_REF_NAME}
 
       - name: Email daily report
         if: ${{ always() && env.SMTP_PASSWORD != '' && env.SMTP_SERVER != '' && env.SMTP_FROM != '' }}

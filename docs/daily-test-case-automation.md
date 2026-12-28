@@ -7,10 +7,20 @@ The `Daily Playwright live-site tests` workflow runs the repository-safe Playwri
 - [`tests/data/test-case-tracking.json`](../tests/data/test-case-tracking.json) is the source of truth for official Automation Exercise Test Cases 1–26. It records mappings, status, execution status, duration, and failure details.
 - `npm.cmd run report:daily` consumes Playwright's JSON result file, updates matching `TC##` records, and creates `stakeholder-report.html`.
 - The workflow always uploads the standard Playwright HTML report, the stakeholder report, and retained failure evidence (`test-results/`, `screenshots/`, and `videos/`).
+- Before running the suite, the workflow uses `scripts/automate-next-test-cases.cjs` to generate one new Playwright spec per selected pending case. Generated code is restricted to test-related paths, compiled, tested, and pushed to `main` only when the full suite passes. A failed generation, build, or test run produces reports but does not push code.
 
 Test Cases 22 and 23 are the two newly automated cases. Other official cases remain `Pending` only where no existing spec or newly added spec provides the required behavior; partial overlap is not counted as full coverage (for example, M14 checks checkout headings, while TC23 asserts the actual address values).
 
 ## Email setup
+
+## Coding-agent setup
+
+Add an encrypted repository secret named `OPENAI_API_KEY` before the next
+scheduled run. The workflow uses it only during code generation and never
+writes it to the repository. An optional repository variable named
+`OPENAI_MODEL` can select the model; it defaults to `gpt-4o-mini`. Without the
+secret, the workflow remains safe: it reports the configuration error and does
+not generate or push files.
 
 Email is deliberately disabled until repository settings provide all of these encrypted GitHub Actions secrets:
 

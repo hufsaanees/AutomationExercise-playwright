@@ -13,7 +13,8 @@
     "test:debug": "playwright test --debug",
     "build": "tsc --noEmit",
     "report:daily": "node scripts/generate-daily-report.cjs",
-    "plan:daily": "node scripts/select-next-test-cases.cjs"
+    "plan:daily": "node scripts/select-next-test-cases.cjs",
+    "automate:daily": "node scripts/automate-next-test-cases.cjs"
   },
   "devDependencies": {
     "@playwright/test": "latest",
