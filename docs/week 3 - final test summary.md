@@ -14,6 +14,8 @@ suite:
 | Cart behavior & totals | `tests/ui/M10-increase-product-quantity.spec.ts`, `tests/ui/M11-add-two-products.spec.ts`, `M12-remove-product-from-cart.spec.ts`, `M13-cart-state-across-login.spec.ts`, `M17-cart-quantity-total-calculations.spec.ts` | Automated |
 | Checkout & end-to-end purchase | `tests/ui/M14-checkout-address-order-summary.spec.ts`, `M15-synthetic-account-purchase.spec.ts`, `M21-empty-cart-checkout.spec.ts`, `tests/ui/Exercise C - Playwright journey.spec.ts` | Automated (synthetic user & fictitious payment) |
 | Contact form feedback | `tests/ui/M16-contact-form-feedback.spec.ts` | Automated |
+| Quantity boundaries | `tests/ui/M22-cart-quantity-boundaries.spec.ts` | Automated; minimum enforced, maximum is not defined by the product input |
+| Payment-format validation | `tests/ui/M23-invalid-payment-format.spec.ts` | Automated regression signal (`test.fail()` for known defect) |
 | Optional API validation | `tests/api/M18-products-list-api.spec.ts` (`GET /api/productsList`, `GET /api/brandsList`) | Automated |
 | Controlled RCA scenarios | `tests/ui/rca-injected-product-search-cart-locator-failure.spec.ts`, `tests/ui/rca-injected-cart-quantity-assertion-failure.spec.ts` | Automated with `test.fail()` |
 
@@ -71,8 +73,9 @@ configured to:
   rather than all 23 specs on every push to keep CI runtime fast and reduce
   queue-full errors. Run `npm.cmd test` locally for the full `tests/ui` +
   `tests/api` catalog.
-- **Unverified exploratory gaps:** Min/max cart quantity boundaries and exact
-  invalid-payment format validation (`F13`) from Week 1 remain unautomated.
+- **Known product limitations:** M22 records the enforced minimum quantity and
+  the absence of a maximum attribute. M23 reproduces the invalid-payment-format
+  issue from F13 and keeps it visible as an expected failure.
 - **Exercise D branch work:** `tests/exercise-d/` is completed and verified (`2 passed (7.2s)`) under `playwright.exercise-d.config.ts` on branch `exercise-d-ai-assisted-debugging` (see [Exercise D — AI-assisted debugging.md](<./Exercise D — AI-assisted debugging.md>)), and remains separate from `playwright.config.ts`.
 
 ## 6. Human Review Decisions

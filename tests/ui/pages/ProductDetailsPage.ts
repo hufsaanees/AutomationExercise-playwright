@@ -29,6 +29,10 @@ export class ProductDetailsPage extends BasePage {
     await this.actions.fill(this.quantity, String(quantity));
   }
 
+  async isQuantityValid(): Promise<boolean> {
+    return this.quantity.evaluate((input) => (input as HTMLInputElement).validity.valid);
+  }
+
   async addToCart(): Promise<void> {
     await this.actions.click(this.addToCartButton);
   }

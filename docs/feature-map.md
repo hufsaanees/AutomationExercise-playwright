@@ -31,11 +31,13 @@ The ordered mandatory suite is in [`tests/ui/`](../tests/ui/) and the optional A
 | M19 | Registration required fields validation | `tests/ui/M19-required-registration-fields.spec.ts` | Covered |
 | M20 | Search existing product using Enter key | `tests/ui/M20-search-enter-key.spec.ts` | Covered with known application defect |
 | M21 | Attempt checkout with an empty cart | `tests/ui/M21-empty-cart-checkout.spec.ts` | Covered |
+| M22 | Validate the product quantity minimum and document the missing maximum boundary | `tests/ui/M22-cart-quantity-boundaries.spec.ts` | Covered |
+| M23 | Reject invalid payment-format values before order placement | `tests/ui/M23-invalid-payment-format.spec.ts` | Covered with known application defect |
 
 ## Scope notes
 
 - Existing test implementations were consolidated under `tests/ui/` and `tests/api/`; the mandatory M01â€“M18 copies remain clearly named and ordered.
-- M01â€“M21 form the complete ordered scenario suite. M20 remains the documented Enter-key regression signal.
+- M01â€“M23 form the complete ordered scenario suite. M20 and M23 remain documented regression signals for known application defects.
 - The M10 and M17 implementations preserve the repository's existing quantity and checkout-summary assertions as two separate mandatory scenarios.
 
 
